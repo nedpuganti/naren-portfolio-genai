@@ -13,7 +13,15 @@ const hardSkills = [
   },
   {
     name: "Jenkins / Docker / Kubernetes / Git",
+    progress: 85,
+  },
+  {
+    name: "AWS / Terraform / Terragrunt",
     progress: 80,
+  },
+  {
+    name: "ArgoCD / Helm / GitOps",
+    progress: 85,
   },
   {
     name: "GenAI / RAG / Vector Databases",

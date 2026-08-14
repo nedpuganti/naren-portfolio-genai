@@ -17,14 +17,14 @@ function buildToolData() {
   };
 }
 
-test("direct answer resolver handles React questions using grounded adjacent stack data", () => {
+test("direct answer resolver leaves React questions to the model once the portfolio lists React", () => {
+  // experience-data.js now mentions React work, so the canned "no React" answer must not fire.
   const answer = resolveDirectAnswer(
     "Tell me about your React experience",
     buildToolData(),
   );
 
-  assert.match(answer, /don't list direct React experience/i);
-  assert.match(answer, /Angular/i);
+  assert.equal(answer, null);
 });
 
 test("direct answer resolver explains missing Node.js-specific year counts", () => {

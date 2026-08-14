@@ -32,7 +32,9 @@ test("additional info is derived from provided portfolio data only", () => {
   assert.equal(additionalInfo.industries.includes("Healthcare"), true);
   assert.equal(additionalInfo.industries.includes("Retail Technology"), true);
   assert.deepEqual(additionalInfo.cloudPlatforms, [
-    "AWS (S3, SNS, SQS, SES, etc.)",
+    "AWS (EKS, Control Tower, IAM Identity Center, ECR, S3, SNS, SQS, SES, etc.)",
+    "Terraform / Terragrunt",
+    "Cloudflare (Workers, Pages)",
     "GCP",
   ]);
   assert.deepEqual(additionalInfo.APIs, ["Ajax / RestApi / Graphql"]);

@@ -6,6 +6,10 @@ const contactInfo = {
   location: "Atlanta, USA",
 };
 
+// Total years of experience are counted from here, independently of the dated roles in
+// experience-data.js (which intentionally start at Allied Informatics, Mar 2016).
+const careerStartYear = 2013;
+
 function personalInfo(count) {
   return {
     fullName: "Naren Edpuganti",
@@ -61,6 +65,7 @@ function funFacts(count) {
 }
 
 module.exports = {
+  careerStartYear,
   contactInfo,
   personalInfo,
   funFacts,

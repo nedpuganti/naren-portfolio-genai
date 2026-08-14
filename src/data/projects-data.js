@@ -156,7 +156,7 @@ const projects = [
     industries: ["Nonprofit", "Healthcare Support"],
     technologies: ["HTML", "CSS", "JavaScript", ".NET", "C#", "SQL"],
     description:
-      "Website project for ASA Help, created as part of earlier freelance and nonprofit-focused web development work.",
+      "Website and web app for ASA Help, a nonprofit healthcare support organization.",
     link: "https://www.asa.help/",
   },
   {
@@ -170,14 +170,46 @@ const projects = [
     technologies: [
       "Node.js",
       "Express",
+      "Cloudflare Workers",
       "Google Gemini API",
       "Prompt Engineering",
       "Retrieval",
       "JavaScript",
     ],
     description:
-      "AI-powered portfolio assistant that answers visitor questions from structured portfolio data using grounded prompts and retrieval.",
+      "AI-powered portfolio assistant that answers visitor questions from structured portfolio data using grounded prompts and retrieval, deployed on Cloudflare Workers.",
     link: "https://github.com/narenedpuganti/portfolio-genai",
+  },
+  {
+    id: 10,
+    image: "assets/img/projects/retail_platform.svg",
+    title: "Retail Cloud Platform",
+    category: "Platform",
+    client: "Retail SaaS client",
+    date: null,
+    industries: ["Platform Engineering", "Retail Technology", "Cloud Infrastructure"],
+    technologies: [
+      "AWS",
+      "Control Tower",
+      "EKS",
+      "Terraform",
+      "Terragrunt",
+      "ArgoCD",
+      "Helm",
+      "Jenkins",
+      "Docker",
+      "Karpenter",
+      "cert-manager",
+      "External Secrets",
+      "Prometheus",
+      "Grafana",
+      "Loki",
+      "Nx",
+      "Astro",
+    ],
+    description:
+      "Internal developer platform behind a retail SaaS suite of 20 products: an eight-account AWS organisation on Control Tower (SSO-only, no IAM users), four EKS clusters run from a single ArgoCD GitOps hub with 57 ApplicationSets, and 107 services deployed from one shared Helm chart. The whole AWS estate was brought under Terraform by import with zero destroys and is checked for drift daily. Includes 34 hub tools (LGTM observability, SonarQube, DefectDojo, Kyverno, Falco, Karpenter), Jenkins CI/CD as code with Trivy, gitleaks, Semgrep and ZAP gates, hardened base images, a self-hosted Nx remote cache, a one-spec app onboarding CLI, in-house Angular and NestJS frameworks, docs sites and a store-data AI assistant on LibreChat.",
+    link: null,
   },
 ];
 

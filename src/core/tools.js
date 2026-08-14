@@ -206,7 +206,11 @@ class PortfolioTools {
         }
       }
 
-      // Calculate total years from earliest start to latest end
+      // Total years run from the configured career start (or the earliest dated role, if earlier)
+      const { careerStartYear } = require("../data/personal-data.js");
+      if (Number.isInteger(careerStartYear)) {
+        minYear = Math.min(minYear, careerStartYear);
+      }
       const totalYears = maxYear - minYear;
       return totalYears;
     } catch (error) {

@@ -32,12 +32,21 @@ const services = [
       "Kubernetes",
       "Nginx",
       "ArgoCD",
+      "Helm",
       "CertManager",
+      "Karpenter",
+      "External Secrets",
+      "Prometheus / Grafana / Loki",
     ],
   },
   {
     name: "Cloud",
-    types: ["AWS (S3, SNS, SQS, SES, etc.)", "GCP"],
+    types: [
+      "AWS (EKS, Control Tower, IAM Identity Center, ECR, S3, SNS, SQS, SES, etc.)",
+      "Terraform / Terragrunt",
+      "Cloudflare (Workers, Pages)",
+      "GCP",
+    ],
   },
   {
     name: "Testing",

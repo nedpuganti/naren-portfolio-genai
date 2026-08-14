@@ -1,6 +1,11 @@
 const express = require("express");
 const router = express.Router();
 const { PortfolioTools } = require("../core/tools");
+const {
+  parseSearchBody,
+  searchProjects,
+  SearchValidationError,
+} = require("../core/project-search");
 
 // Initialize tools (single instance)
 const portfolioTools = new PortfolioTools();
@@ -59,6 +64,7 @@ router.get("/education", (req, res) => {
 // Projects endpoint
 router.get("/projects", (req, res) => {
   try {
+    res.set("Accept-Query", "application/json");
     const projects = portfolioTools.getProjects();
     res.json(projects);
   } catch (error) {
@@ -93,6 +99,24 @@ router.get("/additional", (req, res) => {
     res.json(additionalInfo);
   } catch (error) {
     res.status(500).json({ error: "Failed to fetch additional information" });
+  }
+});
+
+// Project search, via the HTTP QUERY method: a safe, cacheable read whose
+// search criteria travel in a JSON body ({ text?, category?, limit? }).
+router.query("/projects", (req, res) => {
+  try {
+    const criteria = parseSearchBody(req.body);
+    const { total, results } = searchProjects(portfolioTools.getProjects(), criteria);
+
+    res.set("Accept-Query", "application/json");
+    res.set("Cache-Control", "public, max-age=300");
+    res.json({ total, results });
+  } catch (error) {
+    if (error instanceof SearchValidationError) {
+      return res.status(400).json({ error: error.message, code: "INVALID_QUERY" });
+    }
+    res.status(500).json({ error: "Failed to search projects" });
   }
 });
 
