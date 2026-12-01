@@ -11,9 +11,20 @@ npm install
 # Add your Gemini API key
 echo "GEMINI_API_KEY=your_key_here" > .env
 
-# Start the server
+# Start the server (or `npm run dev` to restart on file changes)
 npm start
 ```
+
+Requires Node 22 or later; `.env` is read with Node's built-in loader.
+
+### Settings
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `GEMINI_API_KEY` | (required) | Gemini API key |
+| `GEMINI_MODEL` | `gemini-2.5-flash` | Model used for answers (thinking is turned off for speed) |
+| `GEMINI_FALLBACK_MODEL` | `gemini-3.5-flash-lite` | Used once when the main model is overloaded, rate-limited, retired or times out (20 s) |
+| `CORS_ORIGIN` | (none) | Comma-separated origins allowed to call the API |
 
 ## 📝 Usage Examples
 

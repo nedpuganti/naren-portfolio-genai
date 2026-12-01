@@ -114,6 +114,13 @@ const PORTFOLIO_KEYWORD_TERMS = [
   "graduated",
   "qualification",
   "diploma",
+  // Activities outside the classroom (education-data.js "activities")
+  "ncc",
+  "cadet",
+  "karate",
+  "martial arts",
+  "bodybuilding",
+  "extracurricular",
   // Experience keywords
   "years",
   "position",

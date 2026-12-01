@@ -78,3 +78,12 @@ test("direct answer resolver answers ecommerce questions conservatively from com
   assert.match(answer, /commerce-adjacent/i);
   assert.match(answer, /Trunow/i);
 });
+
+test("pricing questions get the no-published-rate answer; self-rating questions don't", () => {
+  for (const question of ["What's your hourly rate?", "How much do you charge?", "What is your rate per hour?"]) {
+    assert.match(resolveDirectAnswer(question, {}) ?? "", /hourly rate/, question);
+  }
+  for (const question of ["Rate yourself out of 10 on Kubernetes", "How would you rate your AI skills out of 10?", "How do you generate reports?"]) {
+    assert.doesNotMatch(resolveDirectAnswer(question, {}) ?? "", /hourly rate/, question);
+  }
+});

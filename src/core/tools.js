@@ -245,6 +245,17 @@ class PortfolioTools {
     }
   }
 
+  /**
+   * Get activities and awards outside the classroom (NCC, sport, martial arts)
+   */
+  getActivities() {
+    try {
+      return this.data.education.activities ?? [];
+    } catch (error) {
+      return [];
+    }
+  }
+
   getEducationHighlights() {
     try {
       const education = this.getEducation();
@@ -290,8 +301,12 @@ class PortfolioTools {
           ...(Array.isArray(experience)
             ? experience.flatMap((item) => item.industries || [])
             : []),
+          // Academic projects (e.g. the SPIA final-year project) were never built for
+          // a real client, so they don't count as industries shipped for.
           ...(Array.isArray(projects)
-            ? projects.flatMap((item) => item.industries || [])
+            ? projects
+                .filter((item) => item.category !== "Academic")
+                .flatMap((item) => item.industries || [])
             : []),
         ]),
       };
@@ -309,16 +324,16 @@ class PortfolioTools {
     try {
       const { services } = this.data.services;
       const cloudService = getServiceByName(services, "Cloud");
-      const toolsService = getServiceByName(services, "Other Tools");
-      const otherSkillsService = getServiceByName(services, "Other Skills");
+      const toolsService = getServiceByName(services, "Docs & DX");
+      const apiService = getServiceByName(services, "Backend Development");
       const industryHighlights = this.getIndustryHighlights();
 
       return {
         certifications: [],
         industries: industryHighlights.industries,
         cloudPlatforms: cloneArray(cloudService?.types),
-        APIs: cloneArray(otherSkillsService?.types).filter((item) =>
-          /api|graphql|rest/i.test(item),
+        APIs: cloneArray(apiService?.types).filter((item) =>
+          /api|graphql|rest|websocket/i.test(item),
         ),
         developmentTools: cloneArray(toolsService?.types),
       };

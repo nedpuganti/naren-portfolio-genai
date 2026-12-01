@@ -5,7 +5,7 @@ const { SecurityValidator } = require("./security-validator");
 const { ConfidenceAssessor } = require("./confidence-assessor");
 const { ToolSelector } = require("./tool-selector");
 const { TOOL_CONTEXT_FILES } = require("./constants");
-const { buildPrompt } = require("./prompts");
+const { buildPromptParts } = require("./prompts");
 const { extractTextFromModelResult } = require("./response-utils");
 const { resolveDirectAnswer } = require("./direct-answer-resolver");
 
@@ -16,12 +16,38 @@ try {
   GoogleGenAI = null;
 }
 
+// v1beta: the SDK defaults to v1, which rejects thinking settings.
 const ai =
   GoogleGenAI && process.env.GEMINI_API_KEY
     ? new GoogleGenAI({
         apiKey: process.env.GEMINI_API_KEY,
+        apiVersion: "v1beta",
       })
     : null;
+
+// Override either with an environment variable, no code change needed.
+const PRIMARY_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const FALLBACK_MODEL = process.env.GEMINI_FALLBACK_MODEL || "gemini-3.5-flash-lite";
+const REQUEST_TIMEOUT_MS = 20_000;
+
+/**
+ * Keep "thinking" off. On these models thinking tokens count against
+ * maxOutputTokens, which cut answers off mid-sentence, and they add ~1s per reply.
+ * Gemini 2.x takes a token budget; Gemini 3+ takes a level.
+ */
+function thinkingConfigFor(model) {
+  return /^gemini-2\./.test(model) ? { thinkingBudget: 0 } : { thinkingLevel: "LOW" };
+}
+
+/** Errors worth retrying on the fallback model: overload, rate limit, retired model, timeout. */
+function shouldFallBack(error) {
+  const status = Number(error?.status ?? error?.code);
+  if ([404, 429, 500, 502, 503, 504].includes(status)) {
+    return true;
+  }
+  const message = String(error?.message || "");
+  return error?.name === "AbortError" || error?.name === "TimeoutError" || /"code":\s*(404|429|50[0234])/.test(message);
+}
 
 const portfolioTools = new PortfolioTools();
 
@@ -63,6 +89,7 @@ class PortfolioAI {
         case "education":
           toolData.education = portfolioTools.getEducation(searchOptions);
           toolData.educationHighlights = portfolioTools.getEducationHighlights();
+          toolData.activities = portfolioTools.getActivities();
           break;
         case "projects":
           toolData.projects = portfolioTools.getProjects(searchOptions);
@@ -102,6 +129,38 @@ class PortfolioAI {
     )];
 
     return getContext({ files: contextFiles });
+  }
+
+  /** One Gemini call; on overload, rate limiting or a retired model, retries once on the fallback. */
+  async generate({ system, user }) {
+    const call = (model) =>
+      this.ai.models.generateContent({
+        model,
+        contents: [{ role: "user", parts: [{ text: user }] }],
+        config: {
+          systemInstruction: system,
+          temperature: 0.1,
+          maxOutputTokens: 1000,
+          thinkingConfig: thinkingConfigFor(model),
+          abortSignal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+          safetySettings: [
+            {
+              category: "HARM_CATEGORY_DANGEROUS_CONTENT",
+              threshold: "BLOCK_MEDIUM_AND_ABOVE",
+            },
+          ],
+        },
+      });
+
+    try {
+      return await call(PRIMARY_MODEL);
+    } catch (error) {
+      if (!FALLBACK_MODEL || FALLBACK_MODEL === PRIMARY_MODEL || !shouldFallBack(error)) {
+        throw error;
+      }
+      console.warn(`Gemini ${PRIMARY_MODEL} failed (${error?.status ?? error?.name}); retrying on ${FALLBACK_MODEL}`);
+      return call(FALLBACK_MODEL);
+    }
   }
 
   /**
@@ -170,7 +229,7 @@ class PortfolioAI {
         );
 
       // Generate AI response
-      const securePrompt = buildPrompt({
+      const prompt = buildPromptParts({
         question,
         relevantData: toolData,
         supplementalContext,
@@ -179,20 +238,7 @@ class PortfolioAI {
         repeatedQuestion: repeatedCheck,
       });
 
-      const result = await this.ai.models.generateContent({
-        model: "gemini-2.5-flash",
-        contents: [{ role: "user", parts: [{ text: securePrompt }] }],
-        config: {
-          temperature: 0.1,
-          maxOutputTokens: 1000,
-          safetySettings: [
-            {
-              category: "HARM_CATEGORY_DANGEROUS_CONTENT",
-              threshold: "BLOCK_MEDIUM_AND_ABOVE",
-            },
-          ],
-        },
-      });
+      const result = await this.generate(prompt);
 
       const response =
         extractTextFromModelResult(result) ||
@@ -213,4 +259,4 @@ class PortfolioAI {
   }
 }
 
-module.exports = { PortfolioAI };
+module.exports = { PortfolioAI, thinkingConfigFor, shouldFallBack };
