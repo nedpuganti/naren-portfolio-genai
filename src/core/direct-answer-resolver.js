@@ -30,7 +30,7 @@ function hasExplicitTech(toolData = {}, pattern) {
 
 function getYearsExperience(toolData = {}) {
   const yearsEntry = Array.isArray(toolData.stats)
-    ? toolData.stats.find((item) => item.name === "Years Experience")
+    ? toolData.stats.find((item) => /^years experience$/i.test(item.name ?? ""))
     : null;
 
   return yearsEntry?.value || null;
@@ -56,15 +56,13 @@ function buildReactAnswer(toolData = {}) {
 }
 
 function buildObservabilityAnswer(toolData = {}) {
-  const tools = getServiceTypes(toolData.services, "Other Tools").filter((item) =>
-    /elk|grafana/i.test(item),
-  );
+  const tools = getServiceTypes(toolData.services, "Observability");
 
   if (tools.length === 0) {
     return null;
   }
 
-  return `My portfolio highlights ${formatList(tools)} for observability-related work. It doesn't include a longer write-up of my monitoring approach, but those are the logging and analytics tools I list.`;
+  return `My portfolio highlights ${formatList(tools)} for observability-related work. These run as part of the platform I built: metrics, logs, traces, profiling and session replay.`;
 }
 
 function buildIndustriesAnswer(toolData = {}) {
@@ -185,7 +183,11 @@ function resolveDirectAnswer(question, toolData = {}) {
     return "I do not explicitly state remote-work availability in my portfolio.";
   }
 
-  if (/\bhourly rate|rate\b/i.test(question)) {
+  // Only pricing questions; "rate yourself on X" or words like "generate" must not match.
+  const asksPrice =
+    /\b(hourly|daily|day|billing|consulting|contract)\s+rates?\b|\bwhat('?s| is| are) your (hourly )?rates?\b|\bhow much do you charge\b|\brates? (per|an|a) (hour|day)\b/i.test(question) &&
+    !/\brate (yourself|your|you)\b|\bout of (10|ten)\b/i.test(question);
+  if (asksPrice) {
     return "I do not publish an hourly rate in my portfolio.";
   }
 

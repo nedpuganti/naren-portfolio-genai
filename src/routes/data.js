@@ -129,6 +129,7 @@ router.get("/all", (req, res) => {
       skills: portfolioTools.getSkills(),
       experience: portfolioTools.getExperience(),
       education: portfolioTools.getEducation(),
+      activities: portfolioTools.getActivities(),
       projects: portfolioTools.getProjects(),
       services: portfolioTools.getServices(),
       stats: portfolioTools.getStats(),

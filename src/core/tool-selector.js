@@ -73,7 +73,7 @@ class ToolSelector {
 
     // Education
     if (
-      /\b(education|degree|university|college|school|studied|graduated|qualification|certification|certifications)\b/i.test(
+      /\b(education|degree|university|college|school|studied|graduated|qualification|certification|certifications|ncc|cadet|karate|martial|sports?|bodybuilding|hobb(?:y|ies)|activit(?:y|ies)|awards?|extracurricular)\b/i.test(
         question,
       )
     ) {

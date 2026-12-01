@@ -13,6 +13,17 @@ class SecurityValidator {
     // Simple rate limiting (portfolio sites have low traffic)
     this.rateLimits = new Map();
     this.maxRequestsPerMinute = 10;
+    // Entries are dropped once expired, so the map can't grow without bound.
+    this.maxTrackedUsers = 1000;
+  }
+
+  /** Remove rate-limit entries whose minute has passed. */
+  pruneRateLimits(now = Date.now()) {
+    for (const [key, entry] of this.rateLimits) {
+      if (now > entry.resetTime) {
+        this.rateLimits.delete(key);
+      }
+    }
   }
 
   /**
@@ -66,6 +77,10 @@ class SecurityValidator {
   checkRateLimit(userIdentifier) {
     const now = Date.now();
     const userKey = userIdentifier || "anonymous";
+
+    if (this.rateLimits.size >= this.maxTrackedUsers) {
+      this.pruneRateLimits(now);
+    }
 
     if (!this.rateLimits.has(userKey)) {
       this.rateLimits.set(userKey, { count: 1, resetTime: now + 60000 });

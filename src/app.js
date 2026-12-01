@@ -74,13 +74,22 @@ app.use(
 
 // Security middleware
 app.set("trust proxy", 1); // Trust first proxy for IP detection
-app.use(express.json({ limit: "10mb" })); // Limit request size
+app.use(express.json({ limit: "16kb" })); // Chat prompts are capped at 1,000 characters
 app.use(helmet()); // Use helmet for security headers
 
 initContext();
 
 // Routes
 app.use("/chat", require("./routes/chat"));
+// Portfolio data only changes on deploy: in production let browsers reuse it for a
+// minute (then revalidate cheaply via Express's ETags). Locally, never cache, so
+// edits to src/data show on the next refresh.
+app.use("/api", (req, res, next) => {
+  if (req.method === "GET") {
+    res.set("Cache-Control", isDevelopment ? "no-store" : "public, max-age=60");
+  }
+  next();
+});
 app.use("/api", require("./routes/data"));
 
 app.get("/", (_, res) =>
@@ -119,6 +128,16 @@ app.use((err, req, res, next) => {
     return res.status(err.status).json({
       error: err.message,
       code: "CORS_REJECTED",
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  // Client errors from Express/body-parser keep their status (e.g. 413 for an
+  // oversized body, 400 for malformed JSON) instead of becoming a 500.
+  const status = Number(err?.status ?? err?.statusCode);
+  if (status >= 400 && status < 500) {
+    return res.status(status).json({
+      error: status === 413 ? "Request too large" : "Bad request",
       timestamp: new Date().toISOString(),
     });
   }

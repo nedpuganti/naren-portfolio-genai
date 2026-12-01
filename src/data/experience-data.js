@@ -1,6 +1,9 @@
 // Source of truth for Naren's experience. Built from his résumé plus a survey of every repo
-// he committed to: ~17,400 commits across 212 repos.
-// Visa-safe on purpose: no dates on individual client engagements, no client count,
+// he committed to: ~17,400 commits across 212 repos, plus ~1,200 in a client's internal
+// repos (not on GitHub, kept anonymous), so ~18,600 in all.
+// Visa-safe on purpose (H-1B via Allied, end client c-store): c-store work leads; other Allied
+// work is generic with no client domains or per-client numbers. Detailed version: ../_private.
+// Also: no dates on individual engagements, no client count,
 // no own-business work, and early web projects shown as projects (2013–2014), not a freelance role.
 // Total years of experience come from careerStartYear in personal-data.js. Keep it that way.
 // Clients other than Aboveo are anonymised on purpose; keep it that way. Keep in sync with resume/resume.html in the portfolio repo.
@@ -19,18 +22,13 @@ const experience = [
       "Retail Technology",
       "Convenience Store Operations",
       "Consumer Rewards",
-      "Healthcare SaaS",
-      "Remote Patient Monitoring",
-      "Real Estate Investment",
-      "Financial Services",
-      "Retirement Planning",
       "Platform Engineering",
       "AI Applications",
     ],
     description:
-      "Ten years as the lead engineer on long-running client platforms: retail and c-store software at Aboveo, a healthcare SaaS for remote patient monitoring, a real-estate investment platform, retirement planning and guidance at a major investment firm, and a retail SaaS product suite with the cloud platform underneath it. Angular and mobile apps on top, Node/NestJS in the middle, Kubernetes, GitOps and AWS/GCP underneath.",
+      "Engineer on platforms delivered through Allied Informatics, centred on c-store retail technology: Aboveo\'s retail and rewards suite, then the retail SaaS product suite and the cloud platform underneath it. Angular and mobile apps on top, Node/NestJS in the middle, Kubernetes, GitOps and AWS underneath.",
     stats: [
-      { value: "17,000+", label: "commits" },
+      { value: "18,000+", label: "commits" },
       { value: "210+", label: "repositories" },
       { value: "5", label: "App Store apps" },
     ],
@@ -52,56 +50,11 @@ const experience = [
         ],
       },
       {
-        title: "Healthcare SaaS: remote patient monitoring",
-        summary:
-          "Healthcare platform for remote patient monitoring and chronic, transitional and principal care: care plans, devices and vitals, alerts, billing, outcomes, telehealth and rewards, used by clinicians, administrators and patients.",
-        bullets: [
-          "Principal engineer on the Provider portal, with 2,900+ commits over six years: patient dashboard, billing (including a live billing timer over websockets), devices, enrollment, care plans, outcomes v2, alerts, calendar, TCM discharge and CQM.",
-          "Built most of the Admin console (practices, devices and SKUs, dynamic trackers, access management) and the Patient app (vitals, health vault, consent, i18n).",
-          "Created the Nx monorepo: 14 apps (provider, admin, patient, kiosk, telehealth on LiveKit, rewards and more) on about 64 libraries across 17 domains, with Storybook, Jest, Cypress/Cucumber, SonarQube and Sentry.",
-          "Kept the stack modern: Angular 14 to 21 one major at a time, standalone components, signals and inject(), Material 3, Tailwind 4, Luxon instead of Moment, Bun.",
-          "Started the CI/CD and GitOps setup: a Jenkins shared library and Kubernetes manifests for 57 backend and about 23 UI services, Argo CD for DEV, ALPHA and DEMO, Envoy Gateway, Prometheus and Grafana, and about 47 pipelines.",
-        ],
-        stack: ["Angular 21", "Nx", "Angular Material", "Tailwind", "LiveKit", "Highcharts", "Jest", "Cypress", "Jenkins", "Kubernetes", "Argo CD"],
-        stats: [
-          { value: "5,700+", label: "commits" },
-          { value: "14", label: "apps in the monorepo" },
-          { value: "7", label: "Angular majors upgraded" },
-        ],
-      },
-      {
-        title: "Real-estate investment platform",
-        summary:
-          "Acquisition, auctions, investor closings, property management, renovation and accounting for a real-estate investment business, organised into business domains.",
-        bullets: [
-          "Led the move to an Nx monorepo and grew it to 45 deployable projects (27 APIs, 6 proxies, 10 UIs) on about 140 domain libraries, plus custom Nx executors and generators.",
-          "Built WebAuthn passkey sign-in with its own passkeys and JWKS services, moved services from JavaScript to NestJS, and moved every app to standalone components and lazy routes.",
-          "Added real-time websockets, Sentry with sourcemaps, the Google Places API migration, Tailwind v4 and an Astro docs site.",
-          "Built the GKE platform from scratch: Argo CD app-of-apps for DEV and PROD, Helm add-ons (cert-manager, ingress, Prometheus, Grafana, SonarQube, External Secrets), and Jenkins pipelines that build only affected Nx projects.",
-        ],
-        stack: ["Angular 22", "PrimeNG", "NestJS", "Nx", "MongoDB", "PostgreSQL", "GKE", "Argo CD", "Helm", "Jenkins"],
-        stats: [
-          { value: "1,690+", label: "commits" },
-          { value: "45", label: "apps and APIs" },
-        ],
-      },
-      {
-        title: "Financial services: retirement planning & guidance",
-        summary:
-          "Development on a major investment firm's retirement planning and guidance experience, which projects customers' retirement income, expenses and taxes.",
-        bullets: [
-          "Built the itemized deductions feature in retirement planning and guidance, so customers can capture their deductions and have them reflected in the plan's tax picture instead of only the standard deduction.",
-          "Worked inside a guidance flow that turns savings, income, expenses and taxes into retirement projections and what-if scenarios.",
-        ],
-        stack: [],
-        stats: [],
-      },
-      {
         title: "Retail SaaS: product suite",
         summary:
           "A retail SaaS suite for convenience stores and their partners, rebuilt as modern monorepos. Created 11 of the product repos and am the top committer on the main one.",
         bullets: [
-          "Created the main product monorepo: 12 product domains (retailer portal, loyalty, bookkeeping, inventory, analytics, invoicing, transactions and more) in 23 Angular UIs and 16 NestJS APIs with 59 libraries and Playwright end-to-end tests.",
+          "Created the main product monorepo: product domains from the retailer portal and loyalty to bookkeeping, inventory, analytics, invoicing and transactions, built as Angular UIs and NestJS APIs on shared libraries, with Playwright end-to-end tests.",
           "Built the identity platform that every app signs in through: customer and employee portals, passkeys, OAuth with PKCE and DPoP-bound tokens, JWKS, rotating refresh tokens, Entra SSO and Zoho sync, plus access management and a test-store tool for support staff.",
           "Built an AI software factory with multi-agent orchestration on self-hosted gpt-oss-120b inference (vLLM on an NVIDIA DGX Spark). Also built HR attendance and release gates, infrastructure consoles, trade-show lead capture, an online storefront, a field-training academy, store email triage and an Ionic/Capacitor restaurant app.",
           "Hardened 140+ legacy repos: moved secrets to environment variables, removed leaking logs, pinned Docker images, added DPoP, upgraded to AWS SDK v3 and set up CODEOWNERS.",
@@ -109,8 +62,6 @@ const experience = [
         stack: ["Angular 22", "PrimeNG", "NestJS", "Nx", "Drizzle", "Postgres", "ClickHouse", "Ionic", "Capacitor", "vLLM"],
         stats: [
           { value: "4,200+", label: "commits incl. legacy" },
-          { value: "20", label: "products" },
-          { value: "75+", label: "apps and APIs" },
         ],
       },
       {
@@ -118,36 +69,38 @@ const experience = [
         summary:
           "Sole or main author of the internal developer platform that every product in the suite runs on.",
         bullets: [
-          "AWS estate as code: 8 accounts on Control Tower, SSO-only with no IAM users, every resource adopted into Terraform by import with zero destroys, daily drift checks, hub-and-spoke networking with no NAT gateways, and WAF.",
-          "Four EKS clusters run from one Argo CD hub with 57 ApplicationSets. 107 services deploy from one shared Helm chart with blue-green and canary rollouts, Envoy Gateway, default-deny NetworkPolicy and OpenTelemetry.",
-          "Runs 34 hub tools, including the LGTM observability stack, Thanos, Pyroscope, SonarQube, DefectDojo, Kyverno, Falco, Karpenter and Renovate. Jenkins CI/CD as code covers promote, rollback, approvals, Trivy, gitleaks, Semgrep and ZAP gates.",
-          "Developer experience: a one-spec app onboarding CLI, self-hosted Nx cache, hardened base images, an account provisioner across 10 tools, Entra SSO added to DefectDojo, Plane and Umami, and in-house Angular UI and NestJS backend frameworks published as packages.",
-          "AI platform: a store-data assistant on LibreChat with a ClickHouse MCP server, a docs RAG assistant, an API catalog and a private Claude Code plugin marketplace.",
+          "AWS estate as code: a multi-account organisation on Control Tower, SSO-only with no IAM users, every resource adopted into Terraform by import without rebuilding a single one, daily drift checks, hub-and-spoke networking with no NAT gateways, and WAF.",
+          "EKS clusters run from one Argo CD hub, and every service deploys from one shared Helm chart, with blue-green and canary rollouts, Envoy Gateway, default-deny NetworkPolicy and OpenTelemetry.",
+          "Runs the platform's shared tools, including the LGTM observability stack, Thanos, Pyroscope, SonarQube, DefectDojo, Kyverno, Falco, Karpenter and Renovate. Jenkins CI/CD as code covers promote, rollback, approvals, Trivy, gitleaks, Semgrep and ZAP gates.",
+          "Developer experience: a one-spec app onboarding CLI, self-hosted Nx cache, hardened base images, an account provisioner for the platform's tools, Entra SSO added to DefectDojo, Plane and Umami, and in-house Angular UI and NestJS backend frameworks published as packages.",
+          "AI platform: a store-data assistant on LibreChat with a ClickHouse MCP server, Langfuse tracing and evals, a ChromaDB-backed docs RAG assistant, an API catalog and a private Claude Code plugin marketplace.",
         ],
-        stack: ["AWS", "Terraform", "EKS", "Argo CD", "Helm", "Jenkins", "Karpenter", "Grafana", "LibreChat", "MCP"],
+        stack: ["AWS", "OpenTofu / Terraform", "Terragrunt", "EKS", "Argo CD", "Argo Rollouts", "Helm", "Jenkins", "Karpenter", "KEDA", "Envoy Gateway", "Grafana LGTM", "OpenTelemetry", "Entra ID", "NetBird", "Trivy", "DefectDojo", "Kyverno", "Falco", "LibreChat", "Langfuse", "MCP", "ChromaDB", "Kafka"],
         stats: [
           { value: "3,000+", label: "commits" },
-          { value: "107", label: "services on one chart" },
-          { value: "34", label: "platform tools" },
         ],
       },
       {
-        title: "Allied Informatics: company & partner websites",
+        title: "Other projects at Allied Informatics",
         summary:
-          "Websites and web apps for Allied Informatics and the companies and organisations it works with, from a healthcare practice and a nonprofit to its own corporate site.",
+          "Alongside the c-store work, other Allied Informatics projects that used the same engineering practices. Details are limited by company and client confidentiality policies.",
+        bullets: [
+          "Large Angular applications and Nx monorepos with Storybook, Jest, Cypress and SonarQube, kept current across many Angular major versions with standalone components and signals.",
+          "Passkey (WebAuthn) sign-in, NestJS services, real-time websockets, and financial-planning features such as itemized deductions.",
+          "Kubernetes and GitOps delivery with Jenkins, Argo CD and Helm on AWS and GCP.",
+        ],
+        stack: ["Angular", "Nx", "NestJS", "WebAuthn", "Kubernetes", "Argo CD", "Jenkins"],
+        stats: [],
+      },
+      {
+        title: "Allied Informatics websites",
+        summary: "Allied Informatics' own web presence and other company websites built through Allied.",
         bullets: [
           "Built and maintain alliedinformatics.com: an Angular 22 site on Cloudflare Workers with SEO basics, schema.org structured data (Organization, ContactPoint, JobPosting) and standardised job postings so openings show up properly in search.",
-          "Rebuilt the Meridian Software Solutions site from legacy jQuery and static HTML into Angular with a single content file, and moved Lilburn Market Center (lilburnmarketcenter.com) onto the same stack.",
-          "Built Endohealth Atlanta's UI architecture (jQuery, HTML5, CSS3 and AJAX data services), later moved to Cloudflare Workers.",
-          "Built ASA Charity's .NET C# and SQL Server web app (asa.help) with donation tracking, user management and a resource directory, and front-end work for Incustart.",
-          "Modernised imagery and performance across the sites (WebP assets, fixed page heroes), replacing the earlier HTML/jQuery version of the Allied Informatics site.",
+          "Built and modernised other company websites and web apps on the same stack, from jQuery and static HTML to Angular, including a .NET C# and SQL Server web app.",
         ],
-        stack: ["Angular 22", "Cloudflare Workers", "schema.org JSON-LD", ".NET C#", "SQL Server", "jQuery", "WebP"],
-        stats: [
-          { value: "36", label: "commits" },
-          { value: "8", label: "repos" },
-          { value: "6", label: "sites & apps" },
-        ],
+        stack: ["Angular 22", "Cloudflare Workers", "schema.org JSON-LD", ".NET C#", "SQL Server", "WebP"],
+        stats: [],
       },
     ],
     technologies: [

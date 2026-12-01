@@ -1,4 +1,10 @@
-require("dotenv").config();
+// Node's built-in .env loader (replaces the dotenv package). Optional: the
+// Worker gets its settings from wrangler instead.
+try {
+  process.loadEnvFile();
+} catch {
+  // No .env file: rely on the real environment.
+}
 
 const app = require("./app");
 

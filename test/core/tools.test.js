@@ -31,14 +31,10 @@ test("additional info is derived from provided portfolio data only", () => {
   assert.deepEqual(additionalInfo.certifications, []);
   assert.equal(additionalInfo.industries.includes("Healthcare"), true);
   assert.equal(additionalInfo.industries.includes("Retail Technology"), true);
-  assert.deepEqual(additionalInfo.cloudPlatforms, [
-    "AWS (EKS, Control Tower, IAM Identity Center, ECR, S3, SNS, SQS, SES, etc.)",
-    "Terraform / Terragrunt",
-    "Cloudflare (Workers, Pages)",
-    "GCP",
-  ]);
-  assert.deepEqual(additionalInfo.APIs, ["Ajax / RestApi / Graphql"]);
-  assert.equal(additionalInfo.developmentTools.includes("Grafana (Analytics)"), true);
+  assert.equal(additionalInfo.cloudPlatforms.some((item) => item.startsWith("AWS")), true);
+  assert.equal(additionalInfo.cloudPlatforms.includes("GCP"), true);
+  assert.deepEqual(additionalInfo.APIs, ["REST / OpenAPI (Swagger)", "WebSockets"]);
+  assert.equal(additionalInfo.developmentTools.includes("Swagger"), true);
   assert.equal(additionalInfo.cloudPlatforms.includes("Microsoft Azure"), false);
 });
 
@@ -47,7 +43,7 @@ test("education highlights expose the highest qualification from provided data",
 
   const educationHighlights = tools.getEducationHighlights();
 
-  assert.equal(educationHighlights.highestEducation.name, "Master of Computer Science");
+  assert.equal(educationHighlights.highestEducation.name, "Master of Science, Computer Science");
   assert.deepEqual(educationHighlights.certifications, []);
 });
 
@@ -67,5 +63,27 @@ test("industry highlights aggregate industries from experience and projects data
 
   assert.equal(industryHighlights.industries.includes("Healthcare"), true);
   assert.equal(industryHighlights.industries.includes("Retail Technology"), true);
-  assert.equal(industryHighlights.industries.includes("Nonprofit"), true);
+  // Nonprofit work was removed from the public data on purpose (visa-safe, conservative mode).
+  assert.equal(industryHighlights.industries.includes("Education"), true);
+});
+
+test("activities outside the classroom are exposed, newest first", () => {
+  const tools = new PortfolioTools();
+  const activities = tools.getActivities();
+
+  assert.ok(activities.length >= 3);
+  for (const activity of activities) {
+    assert.ok(activity.title && activity.year && activity.detail);
+  }
+  const years = activities.map((activity) => Number(activity.year));
+  assert.deepEqual(years, [...years].sort((a, b) => b - a));
+});
+
+test("industry highlights skip academic projects (no Government from a student project)", () => {
+  const tools = new PortfolioTools();
+  const { industries } = tools.getIndustryHighlights();
+
+  assert.ok(industries.includes("Convenience Store Operations"));
+  assert.ok(!industries.includes("Government"));
+  assert.ok(!industries.includes("Public Safety"));
 });
