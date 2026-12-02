@@ -1,5 +1,5 @@
 {
-  "name": "portfolio-genai",
+  "name": "naren-portfolio-genai",
   // Lives in the personal "Naren" Cloudflare account. Pinned so a deploy can never land in another account.
   "account_id": "35be49c0e0714e1339940f7e66c0f78c",
   "main": "src/worker.js",
