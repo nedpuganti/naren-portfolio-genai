@@ -168,7 +168,7 @@ const projects = [
     ],
     description:
       "AI-powered portfolio assistant that answers visitor questions from structured portfolio data using grounded prompts and retrieval, deployed on Cloudflare Workers.",
-    link: "https://github.com/narenedpuganti/portfolio-genai",
+    link: "https://github.com/nedpuganti/naren-portfolio-genai",
   },
   {
     id: 10,
@@ -266,32 +266,6 @@ const projects = [
     technologies: ["Angular", "Node.js", "REST APIs"],
     description:
       "Location and billing back office: active, pending and missing locations, invoice generation, batch processing and paid invoices.",
-    link: null,
-  },
-  {
-    id: 16,
-    image: "assets/img/projects/market_portal.png",
-    title: "Mercury|One Market Portal",
-    category: "Portal",
-    client: "Aboveo",
-    date: null,
-    industries: ["Retail Technology", "Convenience Store Operations"],
-    technologies: ["Angular", "REST APIs"],
-    description:
-      "Vendor and item management for stores: vendor lists, pending and confirmed items, gold-image catalog and application access.",
-    link: null,
-  },
-  {
-    id: 17,
-    image: "assets/img/projects/trunow_scanbook_portal.png",
-    title: "Mercury|One Mailbox",
-    category: "Portal",
-    client: "Aboveo",
-    date: null,
-    industries: ["Retail Technology", "Convenience Store Operations"],
-    technologies: ["Angular", "Node.js"],
-    description:
-      "Store mailbox for vendor invoices and program emails, with location and date filters and attachment search.",
     link: null,
   },
   {
@@ -450,6 +424,58 @@ const projects = [
     technologies: ["HTML5", "CSS3", "JavaScript"],
     description:
       "Dealer site for a scooter distributor: product range, specifications and contact.",
+    link: null,
+  },
+  {
+    id: 30,
+    image: "assets/img/projects/endo_website.png",
+    title: "EndoHealth Atlanta",
+    category: "Website",
+    client: "Allied Informatics",
+    date: null,
+    industries: ["Healthcare"],
+    technologies: ["HTML5", "CSS3", "jQuery", "AJAX"],
+    description:
+      "Built through Allied Informatics. Site for a pediatric endocrine and diabetes practice: visit scheduling, patient and referral information, office timings and an image carousel.",
+    link: "https://endohealthatlanta.com/",
+  },
+  {
+    id: 31,
+    image: "assets/img/projects/asa_wesite.png",
+    title: "ASA Charity",
+    category: "Website",
+    client: "Allied Informatics",
+    date: null,
+    industries: ["Nonprofit"],
+    technologies: ["HTML", "CSS", "JavaScript", ".NET", "C#", "SQL"],
+    description:
+      "Built through Allied Informatics. Website for the nonprofit: its story, mission, projects and events, ways to get involved, and PayPal donations.",
+    link: null,
+  },
+  {
+    id: 32,
+    image: "assets/img/projects/inc_website.png",
+    title: "IncuStart",
+    category: "Website",
+    client: "Allied Informatics",
+    date: null,
+    industries: ["Startup Incubation"],
+    technologies: ["HTML5", "CSS3", "JavaScript"],
+    description:
+      "Built through Allied Informatics. Site for a startup incubator: its team, a portfolio carousel of the companies it backs, and contact.",
+    link: null,
+  },
+  {
+    id: 33,
+    image: "assets/img/projects/asa_portal.png",
+    title: "ASA Charity Admin Portal",
+    category: "Portal",
+    client: "Allied Informatics",
+    date: null,
+    industries: ["Nonprofit"],
+    technologies: [".NET", "C#", "SQL Server"],
+    description:
+      "Built through Allied Informatics. Admin portal behind ASA Charity's website: projects, events, chapters, sponsors, member sign-ups and donation tracking.",
     link: null,
   },
 ];

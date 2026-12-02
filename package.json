@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
+    "deploy": "wrangler deploy",
     "test": "node --test test/core/*.test.js"
   },
   "dependencies": {
@@ -15,5 +16,8 @@
   },
   "engines": {
     "node": ">=22"
+  },
+  "devDependencies": {
+    "wrangler": "4.169.1"
   }
 }

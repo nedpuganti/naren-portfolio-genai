@@ -94,10 +94,12 @@ const experience = [
       },
       {
         title: "Allied Informatics websites",
-        summary: "Allied Informatics' own web presence and other company websites built through Allied.",
+        summary: "Allied Informatics' own web presence and client-owned websites and web apps built through Allied.",
         bullets: [
           "Built and maintain alliedinformatics.com: an Angular 22 site on Cloudflare Workers with SEO basics, schema.org structured data (Organization, ContactPoint, JobPosting) and standardised job postings so openings show up properly in search.",
-          "Built and modernised other company websites and web apps on the same stack, from jQuery and static HTML to Angular, including a .NET C# and SQL Server web app.",
+          "EndoHealth Atlanta: the site for a pediatric endocrine and diabetes practice, with visit scheduling, patient and referral information (jQuery, HTML5, CSS3 and AJAX).",
+          "ASA Charity: the nonprofit's website with PayPal donations, plus its .NET C# and SQL Server admin portal for projects, events, chapters, sponsors, member sign-ups and donation tracking.",
+          "IncuStart: the website for a startup incubator, with its team, the companies it backs, and contact.",
         ],
         stack: ["Angular 22", "Cloudflare Workers", "schema.org JSON-LD", ".NET C#", "SQL Server", "WebP"],
         stats: [],
